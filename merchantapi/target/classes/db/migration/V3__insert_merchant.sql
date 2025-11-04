@@ -1,0 +1,4 @@
+INSERT INTO merchant(merchantName, description, apiKey, apiSecret, createdAt)
+VALUES
+('MICROSOFT LLC', 'SOFTWARE COMPANY','TTT','jdc7W3F9x8c2v3KrSbh1eQ==', CURRENT_TIMESTAMP),
+('SECONF COMPANY', 'SOFTWARE COMPANY', 'TTY','X9UaT1mjlEaBYUWb8/dmSg==', CURRENT_TIMESTAMP);

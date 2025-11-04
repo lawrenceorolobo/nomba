@@ -1,0 +1,146 @@
+openapi: 3.0.4
+info:
+  title: Nomba Merchant Virtual Account API - OpenAPI 3.0
+  description: |-
+    This is a Nomba Merchant Server based on the OpenAPI 3.0 specification. The Nomba Merchant Virtual Account API is a simplified API Gateway service that simulates how merchants interact with a payment infrastructure.
+    It enables registered merchants to securely fetch their API credentials, obtain bearer tokens for authentication, and manage virtual account creation and retrieval
+  contact:
+    email: lawrenceorolobo@gmail.com
+  version: 1.0.0
+# externalDocs:
+#   description: Find out more about Swagger
+#   url: https://swagger.io
+servers:
+  - url: http://localhost:8080/api/merchant/v1
+security:
+  - JWTBearer: []
+tags:
+  - name: merchant
+    description: Everything about your Merchant
+
+paths:
+  /createAccount:
+    post:
+      tags:
+        - merchant
+      summary: Create Virtual Account
+      description: This can only be done using a logged merchant.
+      operationId: createAccount
+      requestBody:
+        description: Created Account Detail object
+        content:
+          applicaiton/json:
+            schema:
+              $ref: '#/components/schemas/AccountDetail'
+      responses:
+        '200':
+          description: This can only be done by the logged in user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountDetail'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '500':
+          description: Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /accountDetails/{nuban}:
+    get:
+      tags:
+        - merchant
+      summary: Get Account details by Nuban.
+      description: Returns the Account Name, Nuban, and Bank, for the passed bank nuban.
+      operationId: AccountDetailsByNuban
+      parameters:
+        - name: nuban
+          in: path
+          description: Nuban for the account, to get detail.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountDetail'
+        '400':
+          description: Invalid nuban supplied
+        '404':
+          description: User not found
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    AccountDetail:
+      required:
+        - accountName
+        - nuban
+        - bank
+      type: object
+      description: Account Detail Object
+      properties:
+        accountName:
+          type: string
+          example: Esther Adebayo
+        nuban:
+          type: string
+          example: 00000000000
+        bank:
+          type: string
+          example: nomba
+
+    ApiResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        type:
+          type: string
+        message:
+          type: string
+      xml:
+        name: '##default'
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+        - code
+        - message
+
+  securitySchemes:
+    JWTBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    api_key:
+      type: apiKey
+      name: api_key
+      in: header
