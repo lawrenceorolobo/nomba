@@ -8,26 +8,27 @@ import java.util.Date;
 
 @Getter
 @Setter
-@Entity(name = "Merchant")
-@Table(name = "MERCHANT")
+@Entity
+@Table(name = "merchant")
 public class Merchant {
-    @Column(name = "merchantName", nullable = false)
-    private String name;
-
-    @Column(name = "description", nullable = false)
-    private String description;
-
-    @Column(name = "apiKey", nullable = false)
-    private String apiKey;
-
-    @Column(name = "apiSecret", nullable = false)
-    private String apiSecret;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "createdAt")
+    @Column(name = "merchant_name", nullable = false)
+    private String name;
+
+    @Column(name = "description", nullable = false)
+    private String description;
+
+    @Column(name = "api_key", nullable = false)
+    private String apiKey;
+
+    @Column(name = "api_secret", nullable = false)
+    private String apiSecret;
+
+    @Column(name = "created_at")
     private Date createdAt;
 
 }

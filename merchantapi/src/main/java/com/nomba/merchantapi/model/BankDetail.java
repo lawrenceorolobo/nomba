@@ -17,15 +17,15 @@ import java.util.concurrent.atomic.AtomicLong;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity(name = "AccountDetail")
-@Table(name = "AccountDetail")
+@Entity(name = "account_detail")
+@Table(name = "account_detail")
 public class BankDetail {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "accountNumber", unique = true, nullable = false)
+    @Column(name = "account_number", unique = true, nullable = false)
     private String accountNumber;
 
     @Column(name = "bank", nullable = false)
@@ -34,7 +34,7 @@ public class BankDetail {
     @Column(name = "bvn", nullable = false)
     private String bvn;
 
-    @Column(name = "accountName", nullable = false)
+    @Column(name = "account_name", nullable = false)
     private String accountName;
 
     @Column(name = "initiated_time", nullable = false)

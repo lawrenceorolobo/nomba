@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
@@ -26,7 +27,7 @@ public class MerchantService {
     private final String BANK_NAME = "nomba";
 
     @Autowired
-    private MerchantRepo merchantRepo;
+    MerchantRepo merchantRepo;
 
     private static final Random random = new Random();
 
@@ -56,21 +57,25 @@ public class MerchantService {
 
     }
 
-    public String logMerchantIn(String merchantName, String merchantApiSecret) {
-        // Convert key to 16 bytes (pad with zeros)
-        byte[] keyBytes = new byte[16];
-        byte[] keyInput = encryptString.getBytes(StandardCharsets.UTF_8);
-        System.arraycopy(keyInput, 0, keyBytes, 0, keyInput.length);
-
-        SecretKeySpec key = new SecretKeySpec(keyBytes, "AES");
+    public String logMerchantIn(String merchantName, String merchantPassword) {
 
         try{
+
+            // Convert key to 16 bytes (pad with zeros)
+            byte[] keyBytes = new byte[16];
+            MessageDigest sha = MessageDigest.getInstance("SHA-1");
+            byte[] keyInput = sha.digest(encryptString.getBytes(StandardCharsets.UTF_8));
+
+            System.arraycopy(keyInput, 0, keyBytes, 0, 16);
+
+            SecretKeySpec key = new SecretKeySpec(keyBytes, "AES");
 
             // AES/ECB/PKCS5Padding
             Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
 
+
             cipher.init(Cipher.ENCRYPT_MODE, key);
-            byte[] encrypted = cipher.doFinal(merchantName.getBytes(StandardCharsets.UTF_8));
+            byte[] encrypted = cipher.doFinal(merchantPassword.getBytes(StandardCharsets.UTF_8));
             String encryptedBase64 = Base64.getEncoder().encodeToString(encrypted);
             logger.info("Encrypted (Base64) = " + encryptedBase64);
 

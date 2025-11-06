@@ -1,4 +1,4 @@
-INSERT INTO merchant(merchantName, description, apiKey, apiSecret, createdAt)
+INSERT INTO merchant(merchant_name, description, api_key, api_secret, created_at)
 VALUES
-('MICROSOFT LLC', 'SOFTWARE COMPANY','TTT','jdc7W3F9x8c2v3KrSbh1eQ==', CURRENT_TIMESTAMP),
-('SECONF COMPANY', 'SOFTWARE COMPANY', 'TTY','X9UaT1mjlEaBYUWb8/dmSg==', CURRENT_TIMESTAMP);
+('MICROSOFT LLC', 'SOFTWARE COMPANY','TTT','o03yWd1rPZIT+8/FE64Tug==', CURRENT_TIMESTAMP),
+('SECONF COMPANY', 'SOFTWARE COMPANY', 'TTY','4wJjoG/DGlRdoCvm1sodQQ==', CURRENT_TIMESTAMP);
